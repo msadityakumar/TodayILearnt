@@ -66,5 +66,16 @@ class TestBuild(unittest.TestCase):
         self.assertNotIn("<b>x</b>", build.render_note(n).split("<div class=\"content\">")[0])
 
 
+class TestServer(unittest.TestCase):
+    def test_busy_port_moves_to_next(self):
+        first = build.open_server(8765)
+        try:
+            second = build.open_server(8765)
+            self.assertEqual(second.server_address[1], 8766)
+            second.server_close()
+        finally:
+            first.server_close()
+
+
 if __name__ == "__main__":
     unittest.main()

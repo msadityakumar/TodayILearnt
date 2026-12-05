@@ -212,10 +212,22 @@ def build(notes_dir: Path = NOTES_DIR, out: Path = SITE_DIR) -> list[Note]:
     return notes
 
 
-def serve(port: int) -> None:
+def open_server(port: int, tries: int = 10) -> ThreadingHTTPServer:
+    """Start on `port`; if it's busy (e.g. another preview), try the next ones."""
     handler = functools.partial(SimpleHTTPRequestHandler, directory=str(SITE_DIR))
-    url = f"http://localhost:{port}/"
-    with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
+    for p in range(port, port + tries):
+        try:
+            return ThreadingHTTPServer(("127.0.0.1", p), handler)
+        except OSError:
+            print(f"Port {p} is busy, trying {p + 1}…")
+    raise SystemExit(f"ERROR: ports {port}-{port + tries - 1} are all busy. "
+                     f"Try: python build.py --serve --port 9000")
+
+
+def serve(port: int) -> None:
+    server = open_server(port)
+    url = f"http://localhost:{server.server_address[1]}/"
+    with server:
         print(f"Preview running at {url}  (press Ctrl+C to stop)")
         webbrowser.open(url)
         try:
