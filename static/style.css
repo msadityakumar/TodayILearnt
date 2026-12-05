@@ -1,0 +1,68 @@
+:root {
+  --bg: #fbfaf7;
+  --text: #1f2328;
+  --muted: #6b7076;
+  --line: #e6e3dc;
+  --accent: #1a6b54;
+  --tag-bg: #eaf3ef;
+  --code-bg: #f1efe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --text: #e6e6e3;
+    --muted: #9a9fa6;
+    --line: #2b2f34;
+    --accent: #6cc4a4;
+    --tag-bg: #1e2b27;
+    --code-bg: #1f2226;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+main, .site-header, .site-footer { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--accent); }
+.site-header { padding-top: 28px; }
+.site-name { font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: -0.01em; }
+h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; margin: 36px 0 8px; }
+.tagline { margin: 0 0 20px; }
+.muted, .count { color: var(--muted); }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.tag {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  font-size: 0.82rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.note-list { list-style: none; padding: 0; margin: 0; }
+.note-list li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 2px 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.note-list time { color: var(--muted); font-size: 0.9rem; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.note-link { font-weight: 600; text-decoration: none; color: var(--text); }
+.note-link:hover { color: var(--accent); }
+.note-list .tags { grid-column: 2; display: flex; gap: 6px; flex-wrap: wrap; }
+.meta { color: var(--muted); font-size: 0.9rem; margin: 36px 0 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+article h1 { margin-top: 6px; }
+.content code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+.content pre { background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+.content pre code { padding: 0; background: none; }
+.source { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.92rem; overflow-wrap: anywhere; }
+.site-footer { color: var(--muted); font-size: 0.85rem; padding-top: 40px; padding-bottom: 40px; }
+@media (max-width: 520px) {
+  .note-list li { grid-template-columns: 1fr; }
+  .note-list .tags { grid-column: 1; }
+  h1 { font-size: 1.7rem; }
+}

@@ -1,0 +1,59 @@
+name: Publish site
+
+on:
+  # Rebuild and publish whenever notes or code change on main.
+  push:
+    branches: [main]
+  # Or click "Run workflow" on the Actions tab:  gh workflow run deploy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write      # allowed to publish to GitHub Pages
+  id-token: write   # proves to Pages that this workflow is really from this repo
+
+# If you push twice quickly, finish the newest publish and skip the older one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Markdown library
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m unittest -v
+
+      - name: Build site
+        run: python build.py
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
